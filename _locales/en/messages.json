@@ -1,0 +1,10 @@
+{
+  "extName": {
+    "message": "Hide/Disable Chrome Omnibox Suggestions",
+    "description": "Extension name shown in Chrome Web Store and toolbar"
+  },
+  "extDescription": {
+    "message": "Auto-hide Chrome address bar search history suggestions and block autocomplete for custom sites. 100% local, zero tracking.",
+    "description": "Short extension description"
+  }
+}

@@ -1,0 +1,27 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Validate JSON files
+        run: |
+          node -e 'for (const f of ["manifest.json","_locales/en/messages.json","_locales/zh_CN/messages.json"]) JSON.parse(require("fs").readFileSync(f,"utf8"));'
+
+      - name: Run unit tests
+        run: node --test tests/extension.test.mjs
+
+      - name: Verify extension zip packaging
+        run: bash scripts/package.sh

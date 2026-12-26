@@ -1,0 +1,10 @@
+{
+  "extName": {
+    "message": "Hide/Disable Chrome Omnibox Suggestions",
+    "description": "Keep primary English title for search consistency"
+  },
+  "extDescription": {
+    "message": "自动隐藏 Chrome 地址栏历史搜索建议，支持多搜索引擎与自定义屏蔽自动补全域名。纯本地运行，零数据收集。",
+    "description": "Chinese short extension description"
+  }
+}
