@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Privacy Policy — Hide/Disable Chrome Omnibox Suggestions</title>
+  <meta
+    name="description"
+    content="Privacy Policy for the Hide/Disable Chrome Omnibox Suggestions Chrome extension. Zero data collection, zero external requests, local-only history cleanup."
+  />
+  <style>
+    :root {
+      color-scheme: light dark;
+      --bg: #f5f5f7;
+      --surface: #ffffff;
+      --text: #1c1c1e;
+      --muted: #636366;
+      --border: rgba(0, 0, 0, 0.08);
+      --pill-bg: #f2f2f4;
+      --accent: #1c1c1e;
+      --note-bg: #f7f7f9;
+      --code-bg: rgba(0, 0, 0, 0.055);
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #141416;
+        --surface: #1c1c1f;
+        --text: #f2f2f7;
+        --muted: #a1a1aa;
+        --border: rgba(255, 255, 255, 0.1);
+        --pill-bg: #26262a;
+        --accent: #f2f2f7;
+        --note-bg: #232327;
+        --code-bg: rgba(255, 255, 255, 0.08);
+      }
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      padding: 32px 16px 56px;
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+      font-size: 15px;
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .container {
+      max-width: 720px;
+      margin: 0 auto;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 32px 32px 28px;
+    }
+
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 18px;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 12.5px;
+      font-weight: 500;
+      color: var(--muted);
+      background: var(--pill-bg);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 4px 12px;
+    }
+
+    .dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 999px;
+      background: #22c55e;
+      flex-shrink: 0;
+    }
+
+    .lang-jump {
+      font-size: 13px;
+      color: var(--muted);
+      text-decoration: none;
+      padding: 4px 10px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+    }
+
+    .lang-jump:hover {
+      color: var(--text);
+    }
+
+    h1 {
+      margin: 0 0 8px;
+      font-size: 26px;
+      line-height: 1.25;
+      letter-spacing: -0.02em;
+    }
+
+    .meta {
+      margin: 0 0 24px;
+      font-size: 13.5px;
+      color: var(--muted);
+    }
+
+    h2 {
+      margin: 28px 0 10px;
+      font-size: 17px;
+      line-height: 1.35;
+      letter-spacing: -0.01em;
+    }
+
+    p {
+      margin: 0 0 12px;
+    }
+
+    ul {
+      margin: 0 0 14px;
+      padding-left: 20px;
+    }
+
+    li {
+      margin: 6px 0;
+    }
+
+    code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.88em;
+      background: var(--code-bg);
+      padding: 2px 6px;
+      border-radius: 5px;
+      word-break: break-word;
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+      margin: 12px 0 16px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 14px;
+      text-align: left;
+    }
+
+    th,
+    td {
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+
+    tr:last-child td {
+      border-bottom: none;
+    }
+
+    th {
+      font-weight: 600;
+      background: var(--note-bg);
+      white-space: nowrap;
+    }
+
+    .note {
+      margin: 16px 0;
+      padding: 14px 16px;
+      border-radius: 10px;
+      background: var(--note-bg);
+      border: 1px solid var(--border);
+      font-size: 14px;
+    }
+
+    .note-title {
+      display: block;
+      font-weight: 600;
+      margin-bottom: 4px;
+    }
+
+    .divider {
+      border: none;
+      border-top: 1px solid var(--border);
+      margin: 36px 0 28px;
+    }
+
+    a {
+      color: var(--accent);
+      text-underline-offset: 3px;
+    }
+
+    .footer {
+      margin-top: 20px;
+      text-align: center;
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .footer a {
+      color: var(--muted);
+    }
+
+    .footer a:hover {
+      color: var(--text);
+    }
+
+    @media (max-width: 600px) {
+      body {
+        padding: 16px 12px 40px;
+      }
+
+      .card {
+        padding: 22px 18px 20px;
+        border-radius: 14px;
+      }
+
+      h1 {
+        font-size: 22px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="container">
+    <article class="card">
+      <div class="topbar">
+        <span class="badge"><span class="dot" aria-hidden="true"></span>Hide/Disable Chrome Omnibox Suggestions</span>
+        <a class="lang-jump" href="#zh">简体中文 ↓</a>
+      </div>
+
+      <h1>Privacy Policy</h1>
+      <p class="meta">Effective date: December 27, 2026 · Publisher: fomoxx · Extension Version: 1.3.0+</p>
+
+      <p>
+        <strong>Hide/Disable Chrome Omnibox Suggestions</strong> is an open-source Chrome extension designed to keep
+        past search queries and user-selected websites out of the Chrome Omnibox dropdown.
+      </p>
+
+      <h2>1. Data Collection &amp; Network Requests</h2>
+      <p>
+        The extension itself collects <strong>zero personal data</strong>, runs <strong>zero analytics or telemetry</strong>,
+        loads <strong>zero remote scripts</strong>, and makes <strong>zero external network requests</strong>. We do not operate
+        any backend server for this extension, and we never receive, store, sell, or share your browsing history.
+      </p>
+
+      <h2>2. Permissions &amp; How Data Is Handled Locally</h2>
+      <p>
+        All rule matching and history cleanup run locally inside your browser using Chrome's built-in extension APIs:
+      </p>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Permission</th>
+              <th>Purpose</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><code>history</code></td>
+              <td>
+                Reads and deletes matching search-engine URLs (Google, and optionally Bing, Baidu, DuckDuckGo, Yahoo, or
+                Yandex) and user-configured custom blocked sites via <code>chrome.history.search</code>,
+                <code>chrome.history.getVisits</code>, and <code>chrome.history.deleteUrl</code> so those entries do not
+                reappear as Omnibox history suggestions.
+              </td>
+            </tr>
+            <tr>
+              <td><code>storage</code></td>
+              <td>
+                Stores your local preferences (enabled state, selected search engines, custom blocked sites, UI language)
+                and local cleared counters in <code>chrome.storage.local</code> using separate keys
+                (<code>omniboxHideConfig</code> and <code>omniboxHideStats</code>).
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <p>
+        The extension requests <strong>no host permissions</strong>, <strong>no <code>tabs</code> permission</strong>, and
+        never reads webpage content, form inputs, passwords, or bookmarks.
+      </p>
+
+      <div class="note">
+        <div class="note-title">Important Note About Chrome History Sync</div>
+        When you have Chrome History Sync enabled, calling Chrome's native <code>chrome.history.deleteUrl()</code> API
+        triggers Chromium's standard local-and-remote history deletion (<code>DeleteLocalAndRemoteUrl</code>). Chrome
+        itself may propagate those URL deletions through Google Sync to your other signed-in devices. The extension never
+        contacts Google or any other server directly. If you prefer deletions to remain strictly on your current device,
+        turn off <strong>History</strong> sync in <code>chrome://settings/syncSetup</code>.
+      </div>
+
+      <h2>3. Chrome Web Store Limited Use Disclosure</h2>
+      <p>
+        The use of information accessed through Chrome APIs strictly adheres to the Chrome Web Store User Data Policy,
+        including the Limited Use requirements:
+      </p>
+      <ul>
+        <li>Browsing history URLs are inspected strictly in memory for the user-facing Omnibox cleanup feature.</li>
+        <li>No user data is transmitted off-device by the extension or transferred to any third party.</li>
+        <li>No user data is used for advertising, profiling, monetization, creditworthiness, or lending purposes.</li>
+      </ul>
+
+      <h2>4. Data Retention &amp; Control</h2>
+      <p>
+        Your settings and local counter remain only in your browser's <code>chrome.storage.local</code> storage. You can
+        pause protection, edit or remove custom site rules at any time from the extension popup, or uninstall the extension
+        to delete all stored preferences immediately.
+      </p>
+
+      <h2>5. Open Source &amp; Contact</h2>
+      <p>
+        The full source code is publicly auditable on GitHub:
+        <a href="https://github.com/fomoxx/hide-chrome-bar-suggestions" target="_blank" rel="noopener noreferrer">
+          github.com/fomoxx/hide-chrome-bar-suggestions
+        </a>.
+        For privacy questions or security reports, please open a
+        <a href="https://github.com/fomoxx/hide-chrome-bar-suggestions/issues" target="_blank" rel="noopener noreferrer">GitHub Issue</a>
+        or a
+        <a href="https://github.com/fomoxx/hide-chrome-bar-suggestions/security/advisories/new" target="_blank" rel="noopener noreferrer">Private Security Advisory</a>.
+      </p>
+
+      <hr class="divider" id="zh" />
+
+      <div class="topbar">
+        <span class="badge"><span class="dot" aria-hidden="true"></span>简体中文版本</span>
+        <a class="lang-jump" href="#">English ↑</a>
+      </div>
+
+      <h1>隐私政策</h1>
+      <p class="meta">生效日期：2026 年 12 月 27 日 · 发布者：fomoxx · 适用版本：v1.3.0 及以上</p>
+
+      <p>
+        <strong>Hide/Disable Chrome Omnibox Suggestions</strong> 是一款开源 Chrome 扩展，用于自动清理历史搜索词及用户指定的站点访问记录，减少地址栏下拉历史建议的干扰。
+      </p>
+
+      <h2>1. 数据收集与网络请求</h2>
+      <p>
+        本扩展本身<strong>不收集任何个人数据、不包含任何统计埋点或遥测代码、不加载任何远程脚本，也不发起任何外部网络请求</strong>。我们不为本扩展运营后端服务器，也不会接收、存储、出售或向任何第三方共享你的浏览记录。
+      </p>
+
+      <h2>2. 权限用途与本地处理方式</h2>
+      <p>所有规则匹配与清理操作均通过 Chrome 原生扩展 API 在你的浏览器本地完成：</p>
+      <ul>
+        <li>
+          <code>history</code>：通过 <code>chrome.history.search</code>、<code>chrome.history.getVisits</code> 与
+          <code>chrome.history.deleteUrl</code> 查询并删除匹配搜索引擎（默认 Google，可选 Bing、百度、DuckDuckGo、Yahoo、Yandex）或用户自定义屏蔽站点的历史记录，避免其反复出现在地址栏下拉建议中。
+        </li>
+        <li>
+          <code>storage</code>：使用独立的 <code>chrome.storage.local</code> 键（<code>omniboxHideConfig</code> 与
+          <code>omniboxHideStats</code>）在本地保存扩展开关、已选搜索引擎、自定义屏蔽站点、界面语言与清理计数。
+        </li>
+      </ul>
+      <p>
+        本扩展<strong>不申请任何网页主机权限</strong>，<strong>不申请 <code>tabs</code> 权限</strong>，也不会读取任何网页正文、表单内容、密码或书签。
+      </p>
+
+      <div class="note">
+        <div class="note-title">关于 Chrome 历史同步的说明</div>
+        当你开启了 Chrome「历史记录」同步时，Chrome 原生的 <code>chrome.history.deleteUrl()</code> 会触发 Chromium 的本地及同步删除逻辑（<code>DeleteLocalAndRemoteUrl</code>），由 Chrome 浏览器自身通过 Google Sync 将对应删除同步到你的其他已登录设备。扩展本身不会直接连接任何服务器；如果你希望删除仅保留在当前设备，请在 <code>chrome://settings/syncSetup</code> 中关闭「历史记录」同步。
+      </div>
+
+      <h2>3. 合规与限制使用声明</h2>
+      <p>
+        本扩展对浏览记录的访问严格遵守 Chrome 应用商店用户数据政策及有限使用（Limited Use）要求：仅在内存中用于完成用户主动启用的地址栏清理功能，不向任何第三方传输，不用于广告定向、用户画像或任何商业变现用途。
+      </p>
+
+      <h2>4. 数据保留与用户控制</h2>
+      <p>
+        你的偏好配置与清理计数仅保存在当前浏览器的 <code>chrome.storage.local</code> 中。你可随时在扩展弹窗内暂停保护、增删自定义站点规则，或直接卸载扩展以彻底清除全部本地配置。
+      </p>
+
+      <h2>5. 开源审计与联系方式</h2>
+      <p>
+        扩展全部源码均公开在 GitHub：
+        <a href="https://github.com/fomoxx/hide-chrome-bar-suggestions" target="_blank" rel="noopener noreferrer">
+          github.com/fomoxx/hide-chrome-bar-suggestions
+        </a>。
+        如有隐私疑问或安全反馈，请通过
+        <a href="https://github.com/fomoxx/hide-chrome-bar-suggestions/issues" target="_blank" rel="noopener noreferrer">GitHub Issues</a>
+        或
+        <a href="https://github.com/fomoxx/hide-chrome-bar-suggestions/security/advisories/new" target="_blank" rel="noopener noreferrer">Private Security Advisory</a>
+        联系我们。
+      </p>
+    </article>
+
+    <footer class="footer">
+      <a href="https://github.com/fomoxx/hide-chrome-bar-suggestions" target="_blank" rel="noopener noreferrer">GitHub</a>
+      ·
+      <a href="https://chromewebstore.google.com/detail/mmpochobbdodlkfloecpicjaecionmgh" target="_blank" rel="noopener noreferrer">Chrome Web Store</a>
+    </footer>
+  </main>
+</body>
+</html>
