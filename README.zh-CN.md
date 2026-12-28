@@ -4,7 +4,7 @@
 
 **自动隐藏 Chrome 地址栏（Omnibox）与新标签页中的历史搜索建议，并支持屏蔽指定网站自动补全——最小化 Manifest V3 权限、零追踪、零外部请求。**
 
-[Chrome 应用商店](https://chromewebstore.google.com/detail/mmpochobbdodlkfloecpicjaecionmgh) · [官网](https://fomoxx.com/) · [更新日志](CHANGELOG.md) · [安全与隐私](SECURITY.md)
+[Chrome 应用商店](https://chromewebstore.google.com/detail/mmpochobbdodlkfloecpicjaecionmgh) · [产品页](https://fomoxx.com/apps/hide-chrome-bar-suggestions/) · [更新日志](CHANGELOG.md) · [安全与隐私](SECURITY.md)
 
 ![Hide/Disable Chrome Omnibox Suggestions 总览](design/store-assets/screenshot-1-hero.png)
 

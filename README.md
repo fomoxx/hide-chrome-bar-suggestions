@@ -4,7 +4,7 @@
 
 **Keep your Chrome address bar (Omnibox) clean of past search history and unwanted URL autocomplete — minimal Manifest V3 permissions, zero tracking, zero external requests.**
 
-[Chrome Web Store](https://chromewebstore.google.com/detail/mmpochobbdodlkfloecpicjaecionmgh) · [Website](https://fomoxx.com/en/) · [Changelog](CHANGELOG.md) · [Security](SECURITY.md)
+[Chrome Web Store](https://chromewebstore.google.com/detail/mmpochobbdodlkfloecpicjaecionmgh) · [Website](https://fomoxx.com/en/apps/hide-chrome-bar-suggestions/) · [Changelog](CHANGELOG.md) · [Security](SECURITY.md)
 
 ![Hide/Disable Chrome Omnibox Suggestions overview](design/store-assets/screenshot-1-hero.png)
 
